@@ -171,6 +171,116 @@ def index():
     return render_template("landing.html")
 
 
+# ---------- SEND RESET EMAIL ----------
+@app.route('/send-reset-mail', methods=['POST'])
+def send_reset_mail():
+
+    email = request.form.get('email')
+
+    if not email:
+        return jsonify({"success": False, "message": "Email required"})
+
+    # check if email exists
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT email FROM users WHERE email=?", (email,))
+    user = cursor.fetchone()
+
+    conn.close()
+
+    if not user:
+        return jsonify({"success": False, "message": "Email not registered"})
+
+    # generate token
+    token = str(uuid.uuid4())
+
+    reset_tokens[token] = {
+        "email": email,
+        "time": datetime.now()
+    }
+
+    reset_link = f"http://127.0.0.1:5000/reset-password/{token}"
+
+    try:
+        msg = Message(
+            subject="Password Reset - Invoice Digitizer",
+            sender=app.config['MAIL_USERNAME'],
+            recipients=[email]
+        )
+
+        msg.body = f"""
+Hello,
+
+Click the link below to reset your password:
+
+{reset_link}
+
+This link will expire soon.
+
+If you didn't request this, please ignore this email.
+"""
+
+        mail.send(msg)
+
+        return jsonify({
+            "success": True,
+            "message": "Reset email sent"
+        })
+
+    except Exception as e:
+        print("MAIL ERROR:", e)
+
+        return jsonify({
+            "success": False,
+            "message": "Failed to send email"
+        })
+
+# ---------- RESET PASSWORD PAGE ----------
+@app.route('/reset-password/<token>', methods=['GET', 'POST'])
+def reset_password(token):
+
+    if token not in reset_tokens:
+        return "Invalid or expired token"
+
+    token_data = reset_tokens[token]
+
+    # expire token after 15 minutes
+    if (datetime.now() - token_data["time"]).seconds > 900:
+        reset_tokens.pop(token)
+        return "Reset link expired"
+
+    if request.method == 'POST':
+
+        password = request.form.get('new_password')
+        confirm = request.form.get('confirm_password')
+
+        if password != confirm:
+            flash("Passwords do not match")
+            return redirect(request.url)
+
+        email = token_data["email"]
+
+        hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+
+        conn = sqlite3.connect("users.db")
+        cursor = conn.cursor()
+
+        cursor.execute(
+            "UPDATE users SET password=? WHERE email=?",
+            (hashed, email)
+        )
+
+        conn.commit()
+        conn.close()
+
+        reset_tokens.pop(token)
+
+        flash("Password reset successful. Please login.")
+        return redirect(url_for('index'))
+
+    return render_template('reset_password.html')
+    
 # ---------- LOGIN PAGE ----------
 @app.route("/login")
 def login_page():
