@@ -225,7 +225,7 @@ This project was built as part of the **Infosys Springboard** program.
 
 ---
 
-© 2025 Team D — Infosys Springboard
+© 2026 Team D — Infosys Springboard
 
 
 
