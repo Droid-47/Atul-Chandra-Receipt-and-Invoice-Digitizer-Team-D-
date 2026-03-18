@@ -36,33 +36,36 @@ An AI-powered web application that digitizes, stores, and analyzes receipts and 
 
 ```
 receipt-digitizer/
-├── app.py                    # Main Flask application & API routes
-├── ocr.py                    # PaddleOCR integration & receipt parsing
-├── generate_translations.py  # i18n translation file generator
-├── chat_intents.json         # Chatbot intent data
-├── start.sh                  # Server startup script
-├── requirements.txt          # Python dependencies
-├── users.db                  # SQLite database (auto-created)
-├── .env                      # Environment variables (not committed)
 ├── .gitignore
+├── Final_Presentation.pdf
 │
-├── static/
-│   ├── back_drop/            # UI assets (icons, background images)
-│   └── i18n/                 # Language JSON files (en, hi, te, ta, kn, ml)
+├── backend/
+│   ├── app.py                    # Main Flask application & API routes
+│   ├── ocr.py                    # PaddleOCR integration & receipt parsing
+│   ├── generate_translations.py  # i18n translation file generator
+│   ├── chat_intents.json         # Chatbot intent data
+│   ├── start.sh                  # Server startup script
+│   ├── requirements.txt          # Python dependencies
+│   ├── users.db                  # SQLite database (auto-created)
+│   ├── .env                      # Environment variables (not committed)
+│   └── uploads/                  # User-uploaded receipt files (not committed)
 │
-├── templates/                # Jinja2 HTML templates
-│   ├── landing.html
-│   ├── login_page.html
-│   ├── register_page.html
-│   ├── home.html
-│   ├── bill_digitizer.html
-│   ├── chatbot.html
-│   ├── admin_dashboard.html
-│   ├── admin_user_receipts.html
-│   ├── forgotpassword.html
-│   └── reset_password.html
-│
-└── uploads/                  # User-uploaded receipt files (not committed)
+└── frontend/
+    ├── static/
+    │   ├── back_drop/            # UI assets (icons, background images)
+    │   └── i18n/                 # Language JSON files (en, hi, te, ta, kn, ml)
+    │
+    └── templates/                # Jinja2 HTML templates
+        ├── landing.html
+        ├── login_page.html
+        ├── register_page.html
+        ├── home.html
+        ├── bill_digitizer.html
+        ├── chatbot.html
+        ├── admin_dashboard.html
+        ├── admin_user_receipts.html
+        ├── forgotpassword.html
+        └── reset_password.html
 ```
 
 ---
