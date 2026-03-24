@@ -61,8 +61,10 @@ def detect_intent(message):
                 return intent["tag"]
 
     return None
+# checks under frontend folder for templates
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__,template_folder=os.path.join(BASE_DIR, "../frontend/templates"))
 
-app = Flask(__name__, template_folder='frontend/template')
 app.secret_key = secrets.token_hex(16)
 
 # safer upload path
