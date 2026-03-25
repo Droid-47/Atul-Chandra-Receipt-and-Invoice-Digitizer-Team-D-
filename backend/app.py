@@ -8,7 +8,9 @@ import secrets
 import jwt
 import ollama
 import json
-
+#for sending mail
+from flask_mail import Mail, Message
+import uuid
 
 def detect_intent_llm(message):
 
@@ -79,6 +81,16 @@ app = Flask(
 )
 
 app.secret_key = secrets.token_hex(16)
+# ---------------- EMAIL CONFIG ----------------
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'noreply.invoicedigitizer@gmail.com'
+app.config['MAIL_PASSWORD'] = 'okztpqikspemnrlf'
+
+mail = Mail(app)
+# store reset tokens
+reset_tokens = {}
 
 # safer upload path
 app.config['UPLOAD_FOLDER'] = os.path.join(os.getcwd(), "uploads")
