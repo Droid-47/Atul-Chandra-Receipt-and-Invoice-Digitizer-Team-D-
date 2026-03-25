@@ -11,7 +11,7 @@ import json
 #for sending mail
 from flask_mail import Mail, Message
 import uuid
-
+from flask import flash
 def detect_intent_llm(message):
 
     intent_list = [i["tag"] for i in intents["intents"]]
