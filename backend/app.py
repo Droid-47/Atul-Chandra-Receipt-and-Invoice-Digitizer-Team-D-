@@ -61,9 +61,22 @@ def detect_intent(message):
                 return intent["tag"]
 
     return None
-# checks under frontend folder for templates
+
+
+# ---------- FLASK APP SETUP ----------
+# BASE_DIR = backend/ folder (where app.py lives)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__,template_folder=os.path.join(BASE_DIR, "../frontend/templates"))
+
+
+# frontend/ folder is one level up from backend/
+FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(FRONTEND_DIR, "templates"),   # frontend/templates/
+    static_folder=FRONTEND_DIR,                                  # frontend/ (serves back_drop, i18n, etc.)
+    static_url_path="/static"                                    # accessed as /static/back_drop/...
+)
 
 app.secret_key = secrets.token_hex(16)
 
@@ -282,7 +295,7 @@ def reset_password(token):
         return redirect(url_for('index'))
 
     return render_template('reset_password.html')
-    
+
 # ---------- LOGIN PAGE ----------
 @app.route("/login")
 def login_page():
@@ -871,7 +884,7 @@ def chatbot():
         return jsonify({"reply": "AI server error."})
 
 
-# ---------- SERVE FILE ----------
+# ---------- SERVE UPLOADED FILES ----------
 @app.route("/uploads/<filename>")
 def uploaded_file(filename):
 
